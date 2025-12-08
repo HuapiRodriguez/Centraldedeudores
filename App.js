@@ -1,68 +1,65 @@
 async function buscar() {
   const cuil = document.getElementById("cuil").value.trim();
-  const error = document.getElementById("error");
-  const resultado = document.getElementById("resultado");
+  const out = document.getElementById("result");
+  const err = document.getElementById("error");
 
-  error.innerText = "";
-  resultado.innerHTML = "";
+  err.textContent = "";
+  out.innerHTML = "";
 
   if (!cuil) {
-    error.innerText = "Ingresá un CUIL/CUIT válido.";
+    err.textContent = "Ingresá un CUIL/CUIT válido.";
     return;
   }
 
+  const url = `https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/Historicas/${cuil}`;
+
   try {
-    const url = `https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/Historicas/${cuil}`;
-    const res = await fetch(url);
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("Error en el API");
 
-    if (!res.ok) throw new Error("Error en la API");
+    const data = await resp.json();
 
-    const data = await res.json();
-    mostrarResultado(data);
+    if (!data.results) {
+      err.textContent = "No se encontraron datos para este CUIL/CUIT.";
+      return;
+    }
+
+    renderResultado(data.results);
 
   } catch (e) {
-    error.innerText = "No pudimos consultar la API. Mostramos datos demo.";
-    mostrarDemo(cuil);
+    err.textContent = "No se pudo obtener información del BCRA.";
   }
 }
 
-function mostrarResultado(data) {
-  const resultado = document.getElementById("resultado");
+function renderResultado(data) {
+  const out = document.getElementById("result");
 
   let html = `
     <div class="result-card">
-      <h2>${data.results.denominacion}</h2>
-      <p>Identificación: ${data.results.identificacion}</p>
+      <h2>${data.denominacion}</h2>
+      <p><strong>Identificación:</strong> ${data.identificacion}</p>
   `;
 
-  data.results.periodos.forEach(p => {
-    html += `<h3>Período ${p.periodo}</h3><table>`;
+  data.periodos.forEach(p => {
+    html += `
+      <h3>Periodo: ${p.periodo}</h3>
+      <table>
+        <tr><td><b>Entidad</b></td><td><b>Situación</b></td><td><b>Monto</b></td></tr>
+    `;
     p.entidades.forEach(e => {
-      html += `<tr><td>${e.entidad}</td><td>Situación ${e.situacion}</td><td>$${e.monto}</td></tr>`;
+      html += `
+        <tr>
+          <td>${e.entidad}</td>
+          <td>${e.situacion}</td>
+          <td>${e.monto}</td>
+        </tr>
+      `;
     });
+
     html += `</table>`;
   });
 
   html += `</div>`;
-  resultado.innerHTML = html;
+
+  out.innerHTML = html;
 }
-
-function mostrarDemo(cuil) {
-  const demo = {
-    results: {
-      identificacion: cuil,
-      denominacion: "USUARIO DEMO",
-      periodos: [
-        {
-          periodo: "202510",
-          entidades: [
-            { entidad: "Banco Ejemplo S.A.", situacion: 1, monto: 12450 },
-            { entidad: "Financiera Sol S.R.L.", situacion: 2, monto: 32000 }
-          ]
-        }
-      ]
-    }
-  };
-
-  mostrarResultado(demo);
-    }
