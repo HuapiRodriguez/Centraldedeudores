@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Central de Deudores</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body>
+
+  <header>
+    <h1>Central de Deudores</h1>
+    <p>Consulta rápida de situación crediticia</p>
+  </header>
+
+  <section class="card">
+    <label>Ingresá tu CUIL/CUIT:</label>
+    <input id="cuil" type="text" placeholder="Ej: 20333555109">
+    <button onclick="buscar()">
+      <span class="material-symbols-outlined">search</span> Consultar
+    </button>
+    <p id="error" class="error"></p>
+  </section>
+
+  <section id="resultado"></section>
+
+  <footer>
+    <p>Creado por Nahuel Rodríguez Costa y ChatGPT — 2025</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
