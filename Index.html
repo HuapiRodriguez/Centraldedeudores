@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Central de Deudores - Consulta</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Central de Deudores</h1>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2>Consulta tu situación crediticia</h2>
+    <label>Ingresá tu CUIL/CUIT</label>
+    <input id="cuil" placeholder="Ej: 23334626709"/>
+
+    <button onclick="buscar()">Consultar</button>
+    <p id="error" class="error"></p>
+  </section>
+
+  <section id="result"></section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
